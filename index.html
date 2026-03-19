@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>POLICE GLOBAL SYSTEM | DAMON SKYLER</title>
+    <style>
+        :root { --navy: #000a1a; --blue: #00b4d8; --border: #002855; --panel: #050a14; --red: #ff4d4d; --dark-red: #4a0000; }
+        * { box-sizing: border-box; transition: 0.2s; font-family: 'Segoe UI', Tahoma; }
+        body { margin: 0; background: #000; color: white; overflow: hidden; }
+        
+        .login-screen { height: 100vh; display: flex; align-items: center; justify-content: center; background: radial-gradient(var(--navy), #000); }
+        .login-box { border: 1px solid var(--border); padding: 40px; text-align: center; background: rgba(0,0,0,0.8); width: 400px; }
+        #auth-error { color: var(--red); font-size: 0.85rem; margin-top: 10px; min-height: 1.2rem; font-weight: bold; }
+
+        #deterrent-screen { 
+            display: none; height: 100vh; width: 100vw; background: var(--dark-red); 
+            flex-direction: column; align-items: center; justify-content: center; 
+            position: fixed; z-index: 9999; text-align: center; padding: 20px;
+            animation: glitch-bg 0.15s infinite alternate;
+        }
+        @keyframes glitch-bg { 0% { background: #300; } 100% { background: #500; } }
+        .pulse-logo { font-size: 5rem; font-weight: bold; color: #000; animation: pulse-red 1s infinite; margin-bottom: 20px; text-shadow: 0 0 10px red; }
+        @keyframes pulse-red { 0% { transform: scale(1); filter: drop-shadow(0 0 5px red); } 50% { transform: scale(1.1); filter: drop-shadow(0 0 30px red); } 100% { transform: scale(1); filter: drop-shadow(0 0 5px red); } }
+        .typewriter { font-family: monospace; font-size: 1.1rem; color: #ff9999; max-width: 850px; line-height: 1.6; white-space: pre-wrap; text-align: right; direction: rtl; }
+
+        #main-system { display: none; height: 100vh; flex-direction: row; }
+        .sidebar { width: 300px; background: var(--panel); border-left: 1px solid var(--border); overflow-y: auto; }
+        .nav-item { padding: 15px; cursor: pointer; border-bottom: 1px solid #00285555; color: #888; font-size: 0.9rem; }
+        .nav-item:hover, .nav-item.active { background: var(--navy); color: var(--blue); border-right: 4px solid var(--blue); }
+
+        .content { flex: 1; display: flex; flex-direction: column; }
+        .top-bar { height: 60px; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; color: var(--blue); font-weight: bold; }
+        .work-area { flex: 1; padding: 30px; overflow-y: auto; }
+
+        .sector-panel { display: none; }
+        .active-panel { display: block; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; background: rgba(0,20,40,0.4); padding: 20px; border: 1px solid var(--border); border-radius: 5px; }
+        .full { grid-column: span 2; }
+        
+        input, select, textarea { width: 100%; padding: 12px; background: #000; border: 1px solid var(--border); color: white; border-radius: 4px; outline: none; text-align: center; }
+        .btn { background: var(--navy); color: var(--blue); border: 1px solid var(--blue); padding: 15px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .btn:hover { background: var(--blue); color: #000; box-shadow: 0 0 10px var(--blue); }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid var(--border); padding: 12px; text-align: center; font-size: 0.85rem; }
+        th { background: var(--navy); color: var(--blue); }
+    </style>
+</head>
+<body>
+
+<div id="deterrent-screen">
+    <div class="pulse-logo">POLICE</div>
+    <div id="warning-text" class="typewriter"></div>
+</div>
+
+<div id="login" class="login-screen">
+    <div class="login-box">
+        <h2 style="color: var(--blue);">POLICE SECURITY</h2>
+        <input type="text" id="u" placeholder="الاسم العسكري">
+        <input type="password" id="p" placeholder="كود الوصول">
+        <div id="auth-error"></div>
+        <button class="btn" style="width:100%" onclick="login()">دخول المنظومة</button>
+    </div>
+</div>
+
+<div id="main-system">
+    <div class="sidebar">
+        <div style="padding: 20px; text-align: center; border-bottom: 2px solid var(--blue); color: var(--blue);">POLICE COMMANDER</div>
+        <div class="nav-item active" onclick="tab(event, 's1')">🏛️ 1. مكتب المدير</div>
+        <div class="nav-item" onclick="tab(event, 's2')">🛡️ 2. الموارد والتوظيف</div>
+        <div class="nav-item" onclick="tab(event, 's11')">💻 11. الأمن السيبراني</div>
+        <div class="nav-item" onclick="tab(event, 's3')">🚔 3. العمليات الجنائية</div>
+        <div class="nav-item" onclick="tab(event, 's4')">📡 4. الاستخبارات والجمع</div>
+        <div class="nav-item" onclick="tab(event, 's5')">⚔️ 5. قوة التدخل السريع</div>
+        <div class="nav-item" onclick="tab(event, 's6')">📚 6. الأكاديمية والتدريب</div>
+        <div class="nav-item" onclick="tab(event, 's7')">📦 7. اللوجستيات والعهد</div>
+        <div class="nav-item" onclick="tab(event, 's8')">⚖️ 8. القانون والمجتمع</div>
+        <div class="nav-item" onclick="tab(event, 's9')">💰 9. الخزينة العامة</div>
+        <div class="nav-item" onclick="tab(event, 's10')">📁 10. قطاع القضايا</div>
+    </div>
+
+    <div class="content">
+        <div class="top-bar">
+            <div id="clock">00:00:00</div>
+            <div>POLICE SECTOR | DAMON SKYLER</div>
+            <div id="bal">الرصيد السيادي: $0</div>
+        </div>
+
+        <div class="work-area">
+            <div id="s1" class="sector-panel active-panel">
+                <h2 style="color:var(--blue)">🏛️ مكتب المدير</h2>
+                <div class="form-grid">
+                    <input type="text" id="s1_f0" placeholder="عنوان القرار">
+                    <input type="text" id="s1_f1" placeholder="رقم الملف">
+                    <input type="text" id="s1_f2" placeholder="تاريخ الصدور">
+                    <input type="text" id="s1_f3" placeholder="الجهة الموجه إليها">
+                    <select id="s1_f4" class="full"><option>فدرالي</option><option>محلي</option><option>مدني</option></select>
+                    <button class="btn full" onclick="addData('s1')">توثيق البيانات</button>
+                </div>
+                <table id="s1_table"><thead><tr><th>القرار</th><th>الملف</th><th>التاريخ</th><th>الجهة</th><th>التصنيف</th></tr></thead><tbody></tbody></table>
+            </div>
+
+            <div id="s2" class="sector-panel">
+                <h2 style="color:var(--blue)">🛡️ الموارد والتوظيف</h2>
+                <div class="form-grid">
+                    <input type="text" id="s2_f0" placeholder="اسم الفرد">
+                    <select id="s2_f1">
+                        <option>CADET</option><option>SOLO CADET</option><option>OFFICER I</option><option>OFFICER II</option><option>OFFICER III</option>
+                        <option>SENIOR OFFICER</option><option>SERGEANT</option><option>FIRST SERGEANT</option><option>STAFF SERGEANT</option>
+                        <option>LIEUTENANT</option><option>FIRST LIEUTENANT</option><option>CAPTAIN</option><option>MAJOR</option><option>COLONEL</option>
+                        <option>LIEUTENANT GENERAL</option><option>MAJOR GENERAL</option><option>GENERAL</option>
+                        <option>DEPUTY CHIEF OF POLICE</option><option>CHIEF OF POLICE 🎖️</option>
+                    </select>
+                    <input type="text" id="s2_f2" placeholder="الرقم العسكري">
+                    <input type="text" id="s2_f3" placeholder="تاريخ الانضمام">
+                    <select id="s2_f4" class="full"><option>نشط</option><option>إجازة</option><option>موقوف</option></select>
+                    <button class="btn full" onclick="addData('s2')">تسجيل الفرد</button>
+                </div>
+                <table id="s2_table"><thead><tr><th>الاسم</th><th>الرتبة</th><th>الرقم</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody></tbody></table>
+            </div>
+
+            <div id="s11" class="sector-panel">
+                <h2 style="color:var(--blue)">💻 الأمن السيبراني</h2>
+                <div class="form-grid">
+                    <input type="text" id="s11_f0" placeholder="IP المهاجم">
+                    <input type="text" id="s11_f1" placeholder="نوع التهديد">
+                    <input type="text" id="s11_f2" placeholder="الموقع">
+                    <input type="text" id="s11_f3" placeholder="الوقت">
+                    <select id="s11_f4" class="full"><option>تم التحييد</option><option>تتبع</option></select>
+                    <button class="btn full" onclick="addData('s11')">توثيق الهجوم</button>
+                </div>
+                <table id="s11_table"><thead><tr><th>IP</th><th>التهديد</th><th>الموقع</th><th>الوقت</th><th>الحالة</th></tr></thead><tbody></tbody></table>
+            </div>
+
+            <div id="s9" class="sector-panel">
+                <h2 style="color:var(--blue)">💰 الخزينة العامة</h2>
+                <div class="form-grid">
+                    <input type="number" id="s9_f0" placeholder="قيمة المبلغ">
+                    <input type="text" id="s9_f1" placeholder="السبب">
+                    <input type="text" id="s9_f2" placeholder="المحاسب">
+                    <input type="text" id="s9_f3" placeholder="رقم العملية">
+                    <select id="s9_f4" class="full"><option>إيداع</option><option>سحب</option></select>
+                    <button class="btn full" onclick="updateAndAdd()">تنفيذ العملية</button>
+                </div>
+                <table id="s9_table"><thead><tr><th>المبلغ</th><th>السبب</th><th>المحاسب</th><th>الرقم</th><th>النوع</th></tr></thead><tbody></tbody></table>
+            </div>
+
+            <div id="s10" class="sector-panel">
+                <h2 style="color:var(--blue)">📁 قطاع القضايا</h2>
+                <div class="form-grid">
+                    <input type="text" id="s10_f0" placeholder="القضية">
+                    <input type="text" id="s10_f1" placeholder="المتهم">
+                    <input type="text" id="s10_f2" placeholder="التهمة">
+                    <input type="text" id="s10_f3" placeholder="المحقق">
+                    <select id="s10_f4" class="full"><option>مفتوحة</option><option>مغلقة</option></select>
+                    <button class="btn full" onclick="addData('s10')">فتح ملف</button>
+                </div>
+                <table id="s10_table"><thead><tr><th>القضية</th><th>المتهم</th><th>التهمة</th><th>المحقق</th><th>الحالة</th></tr></thead><tbody></tbody></table>
+            </div>
+
+            <div id="s3" class="sector-panel"><h2>🚔 العمليات الجنائية</h2><div class="form-grid"><input type="text" id="s3_f0" placeholder="المطلوب"><input type="text" id="s3_f1" placeholder="الجريمة"><input type="text" id="s3_f2" placeholder="الموقع"><input type="text" id="s3_f3" placeholder="البلاغ"><input type="text" id="s3_f4" placeholder="الحالة"><button class="btn full" onclick="addData('s3')">إدراج</button></div><table id="s3_table"><thead><tr><th>المطلوب</th><th>الجريمة</th><th>الموقع</th><th>البلاغ</th><th>الحالة</th></tr></thead><tbody></tbody></table></div>
+            <div id="s4" class="sector-panel"><h2>📡 الاستخبارات</h2><div class="form-grid"><input type="text" id="s4_f0" placeholder="الهدف"><input type="text" id="s4_f1" placeholder="المعلومات"><input type="text" id="s4_f2" placeholder="المصدر"><input type="text" id="s4_f3" placeholder="التاريخ"><input type="text" id="s4_f4" placeholder="التصنيف"><button class="btn full" onclick="addData('s4')">رصد</button></div><table id="s4_table"><thead><tr><th>الهدف</th><th>المعلومات</th><th>المصدر</th><th>التاريخ</th><th>التصنيف</th></tr></thead><tbody></tbody></table></div>
+            <div id="s5" class="sector-panel"><h2>⚔️ التدخل السريع</h2><div class="form-grid"><input type="text" id="s5_f0" placeholder="الوحدة"><input type="text" id="s5_f1" placeholder="المهمة"><input type="text" id="s5_f2" placeholder="القائد"><input type="text" id="s5_f3" placeholder="العتاد"><input type="text" id="s5_f4" placeholder="الخطر"><button class="btn full" onclick="addData('s5')">توجيه</button></div><table id="s5_table"><thead><tr><th>الوحدة</th><th>المهمة</th><th>القائد</th><th>العتاد</th><th>الخطر</th></tr></thead><tbody></tbody></table></div>
+            <div id="s6" class="sector-panel"><h2>📚 الأكاديمية</h2><div class="form-grid"><input type="text" id="s6_f0" placeholder="المتدرب"><input type="text" id="s6_f1" placeholder="الدورة"><input type="text" id="s6_f2" placeholder="الدرجة"><input type="text" id="s6_f3" placeholder="المدرب"><input type="text" id="s6_f4" placeholder="الحالة"><button class="btn full" onclick="addData('s6')">اعتماد</button></div><table id="s6_table"><thead><tr><th>المتدرب</th><th>الدورة</th><th>الدرجة</th><th>المدرب</th><th>الحالة</th></tr></thead><tbody></tbody></table></div>
+            <div id="s7" class="sector-panel"><h2>📦 اللوجستيات</h2><div class="form-grid"><input type="text" id="s7_f0" placeholder="العهدة"><input type="text" id="s7_f1" placeholder="المستلم"><input type="text" id="s7_f2" placeholder="الكمية"><input type="text" id="s7_f3" placeholder="الحالة"><input type="text" id="s7_f4" placeholder="النوع"><button class="btn full" onclick="addData('s7')">صرف</button></div><table id="s7_table"><thead><tr><th>العهدة</th><th>المستلم</th><th>الكمية</th><th>الحالة</th><th>النوع</th></tr></thead><tbody></tbody></table></div>
+            <div id="s8" class="sector-panel"><h2>⚖️ القانون</h2><div class="form-grid"><input type="text" id="s8_f0" placeholder="الطرف"><input type="text" id="s8_f1" placeholder="البلاغ"><input type="text" id="s8_f2" placeholder="المحضر"><input type="text" id="s8_f3" placeholder="القاضي"><input type="text" id="s8_f4" placeholder="الحالة"><button class="btn full" onclick="addData('s8')">توثيق</button></div><table id="s8_table"><thead><tr><th>الطرف</th><th>البلاغ</th><th>المحضر</th><th>القاضي</th><th>الحالة</th></tr></thead><tbody></tbody></table></div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentBalance = 0;
+    let authAttempts = 0;
+    const warningText = `[ خطأ في المصادقة ] محاولة دخول غير مصرح بها لقطاع الشرطة (POLICE). تم رصد الـ IP وإبلاغ (COMMANDER: Damon Skyler). قفل النظام مفعل لمدة 24 ساعة.`;
+
+    function login() {
+        const u = document.getElementById('u').value;
+        const p = document.getElementById('p').value;
+        const err = document.getElementById('auth-error');
+
+        if(u === "Police" && p === "P1") {
+            document.getElementById('login').style.display = 'none';
+            document.getElementById('main-system').style.display = 'flex';
+        } else {
+            authAttempts++;
+            if(authAttempts >= 3) {
+                activateDeterrent(u);
+            } else {
+                err.innerText = "البيانات غير صحيحة - محاولة " + authAttempts + " من 3";
+            }
+        }
+    }
+
+    function activateDeterrent(user) {
+        document.getElementById('login').style.display = 'none';
+        const screen = document.getElementById('deterrent-screen');
+        screen.style.display = 'flex';
+        let i = 0;
+        const target = document.getElementById('warning-text');
+        function type() {
+            if (i < warningText.length) {
+                target.innerHTML += warningText.charAt(i);
+                i++;
+                setTimeout(type, 35);
+            }
+        }
+        type();
+    }
+
+    function tab(e, id) {
+        document.querySelectorAll('.sector-panel').forEach(p => p.classList.remove('active-panel'));
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        document.getElementById(id).classList.add('active-panel');
+        e.currentTarget.classList.add('active');
+    }
+
+    function addData(sid) {
+        let table = document.getElementById(sid + '_table').querySelector('tbody');
+        let row = "<tr>";
+        for(let i=0; i<5; i++) {
+            let val = document.getElementById(sid + '_f' + i).value;
+            row += `<td>${val}</td>`;
+        }
+        row += "</tr>";
+        table.innerHTML += row;
+        // مسح الحقول بعد الإضافة
+        for(let i=0; i<4; i++) document.getElementById(sid + '_f' + i).value = "";
+    }
+
+    function updateAndAdd() {
+        let amt = parseInt(document.getElementById('s9_f0').value) || 0;
+        let type = document.getElementById('s9_f4').value;
+        if(type === "إيداع") currentBalance += amt;
+        else currentBalance -= amt;
+        document.getElementById('bal').innerText = "الرصيد السيادي: $" + currentBalance.toLocaleString();
+        addData('s9');
+    }
+
+    setInterval(() => { document.getElementById('clock').innerText = new Date().toLocaleTimeString('ar-SA'); }, 1000);
+</script>
+</body>
+</html>
